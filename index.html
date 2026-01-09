@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda - Simpan Pinjam</title>
+
+  <style>
+    /* ===== RESET ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(135deg, #e0f2f1, #a5d6a7);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: linear-gradient(90deg, #4CAF50, #2E7D32);
+      color: white;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      object-fit: cover;
+    }
+
+    .logo-text {
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+
+    /* NAVIGATION */
+    nav {
+      margin-top: 0.5rem;
+      width: 100%;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      transition: max-height 0.3s ease;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      text-decoration: underline;
+    }
+
+    /* Hamburger Menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      gap: 5px;
+    }
+
+    .hamburger div {
+      width: 25px;
+      height: 3px;
+      background: white;
+    }
+
+    /* ===== MAIN ===== */
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+
+    .content-box {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 2rem;
+      max-width: 700px;
+      width: 100%;
+      border-radius: 0.75rem;
+      box-shadow: 0 0.25rem 0.75rem rgba(0,0,0,0.15);
+      text-align: center;
+    }
+
+    .content-box h1 {
+      color: #2E7D32;
+      margin-bottom: 0.5rem;
+      font-size: 2rem;
+    }
+
+    .intro-text {
+      margin: 0.5rem 0 1.25rem;
+      color: #555;
+      line-height: 1.6;
+      font-size: 1rem;
+    }
+
+    .step-title {
+      color: #2E7D32;
+      margin-bottom: 0.5rem;
+      font-size: 1.125rem;
+    }
+
+    .steps {
+      max-width: 420px;
+      margin: 0 auto 1rem;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    .steps li {
+      margin-bottom: 0.5rem;
+      line-height: 1.6;
+    }
+
+    /* ===== BUTTON NEXT DI ATAS FOOTER ===== */
+    .btn-next {
+      display: inline-block;
+      margin: 1rem auto;
+      padding: 0.75rem 1.5rem;
+      background: #ccc;
+      color: #333;
+      text-decoration: none;
+      border-radius: 0.375rem;
+      font-weight: bold;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .btn-next:hover {
+      background: #2E7D32;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: linear-gradient(90deg, #4CAF50, #2E7D32);
+      color: white;
+      text-align: center;
+      padding: 0.75rem;
+      font-size: 0.875rem;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 992px) {
+      .content-box {
+        padding: 1.5rem;
+        max-width: 90%;
+      }
+      .steps {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        max-height: 0;
+        overflow: hidden;
+        gap: 0.75rem;
+      }
+
+      nav ul.show {
+        max-height: 500px;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .logo-text {
+        font-size: 1.2rem;
+      }
+
+      .content-box h1 {
+        font-size: 1.75rem;
+      }
+
+      .intro-text {
+        font-size: 0.95rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        padding: 0.75rem;
+      }
+
+      .logo {
+        width: 35px;
+        height: 35px;
+      }
+
+      .logo-text {
+        font-size: 1rem;
+      }
+
+      .btn-next {
+        width: 90%;
+        padding: 0.75rem;
+        font-size: 0.875rem;
+      }
+
+      footer {
+        font-size: 0.75rem;
+        padding: 0.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo-container">
+      <img src="gambar1.jpg" alt="Logo Aplikasi" class="logo">
+      <span class="logo-text">Simpan Pinjam</span>
+    </div>
+
+    <!-- Hamburger menu -->
+    <div class="hamburger" onclick="toggleMenu()">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+
+    <nav>
+      <ul id="nav-links">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="transaksi.html">Transaksi</a></li>
+        <li><a href="profil.html">Profil</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="content-box">
+      <h1>Selamat Datang di Aplikasi Simpan Pinjam</h1>
+      <p class="intro-text">
+        Aplikasi ini membantu Anda mengelola transaksi simpan dan pinjam
+        secara mudah, aman, dan terstruktur.
+      </p>
+
+      <h3 class="step-title">Langkah Menggunakan Aplikasi</h3>
+
+      <ol class="steps">
+        <li>Login ke akun Anda</li>
+        <li>Isi transaksi simpan atau pinjam</li>
+        <li>Lihat dan kelola daftar transaksi</li>
+        <li>Cek profil aplikasi</li>
+      </ol>
+    </div>
+  </main>
+
+  <!-- Tombol Halaman Berikutnya di atas footer -->
+  <a href="transaksi.html" class="btn-next">Halaman Berikutnya</a>
+
+  <footer>
+    &copy; 2026 Aplikasi Simpan Pinjam
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const navLinks = document.getElementById('nav-links');
+      navLinks.classList.toggle('show');
+    }
+  </script>
+</body>
+</html>

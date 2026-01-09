@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profil - Simpan Pinjam</title>
+
+<style>
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #e0f2f1, #a5d6a7);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ===== HEADER ===== */
+header {
+  background: linear-gradient(90deg, #4CAF50, #2E7D32);
+  color: white;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.logo {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  object-fit: cover;
+}
+
+.logo-text {
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+/* ===== NAVIGATION ===== */
+nav {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  transition: max-height 0.3s ease;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav ul li a:hover {
+  text-decoration: underline;
+}
+
+/* ===== HAMBURGER MENU ===== */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  gap: 5px;
+}
+
+.hamburger div {
+  width: 25px;
+  height: 3px;
+  background: white;
+}
+
+/* ===== MAIN CONTENT ===== */
+main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 1.5rem;
+}
+
+.content-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 900px;
+  width: 100%;
+}
+
+.content-box {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 0.25rem 0.75rem rgba(0,0,0,0.15);
+}
+
+.content-box h2 {
+  color: #2E7D32;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.content-box p {
+  color: #444;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+  text-align: justify;
+}
+
+.content-box ul {
+  margin-left: 20px;
+  margin-bottom: 1rem;
+}
+
+.content-box ul li {
+  margin-bottom: 0.5rem;
+}
+
+.profil-foto {
+  text-align: center;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 1rem;
+}
+
+.profil-foto img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 3px solid #4CAF50;
+  object-fit: cover;
+}
+
+.biodata {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem 0;
+  line-height: 1.8;
+  color: #444;
+}
+
+.biodata li {
+  margin-bottom: 0.5rem;
+}
+
+.nav-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.nav-buttons button {
+  background: #ccc;
+  color: rgb(4, 4, 4);
+  font-weight: bold;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.nav-buttons button:hover {
+  background: #2E7D32;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: linear-gradient(90deg, #4CAF50, #2E7D32);
+  color: white;
+  text-align: center;
+  padding: 0.75rem;
+  font-size: 0.875rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 992px) {
+  .content-wrapper {
+    max-width: 95%;
+  }
+}
+
+@media (max-width: 768px) {
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+    max-height: 0;
+    overflow: hidden;
+  }
+
+  nav ul.show {
+    max-height: 500px;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .logo-text {
+    font-size: 1.2rem;
+  }
+
+  .content-box {
+    padding: 1rem;
+  }
+
+  .profil-foto img {
+    width: 120px;
+    height: 120px;
+  }
+
+  .nav-buttons {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .nav-buttons button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo {
+    width: 35px;
+    height: 35px;
+  }
+
+  .logo-text {
+    font-size: 1rem;
+  }
+
+  .content-box {
+    padding: 0.75rem;
+  }
+
+  .profil-foto img {
+    width: 100px;
+    height: 100px;
+  }
+
+  footer {
+    font-size: 12px;
+    padding: 0.5rem;
+  }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo-container">
+    <img src="gambar1.jpg" alt="Logo Aplikasi" class="logo">
+    <span class="logo-text">Simpan Pinjam</span>
+  </div>
+
+  <div class="hamburger" onclick="toggleMenu()">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+
+  <nav>
+    <ul id="nav-links">
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="transaksi.html">Transaksi</a></li>
+      <li><a href="profil.html">Profil</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="content-wrapper">
+    <div class="content-box">
+      <h2>Tentang Aplikasi</h2>
+      <p>
+        Simpan Pinjam merupakan lembaga keuangan bukan bank yang beranggotakan
+        individu atau badan hukum...
+      </p>
+      <ul>
+        <li>Form transaksi dengan validasi otomatis</li>
+        <li>Daftar transaksi dalam tabel rapi</li>
+        <li>Halaman login untuk keamanan pengguna</li>
+        <li>Tampilan responsif di berbagai perangkat</li>
+      </ul>
+    </div>
+
+    <div class="content-box">
+      <h2>Tentang Developer</h2>
+      <p>Mahasiswa Sistem Informasi, fokus pada web modern dan responsif.</p>
+
+      <div class="profil-foto">
+        <img src="FotoSaya.jpeg" alt="Foto Profil Developer">
+      </div>
+
+      <ul class="biodata">
+        <li><strong>Nama:</strong> Vikri Putra Priansyah</li>
+        <li><strong>NIM:</strong> 251011700178</li>
+        <li><strong>KELAS:</strong> CS01SIFE002</li>
+        <li><strong>Pendidikan:</strong> Mahasiswa Sistem Informasi Universitas Pamulang</li>
+        <li><strong>Asal:</strong> Kota Tangerang, Indonesia</li>
+      </ul>
+
+      <p><strong>Keahlian:</strong></p>
+      <ul>
+        <li>Front-end: HTML, CSS, JavaScript</li>
+        <li>Desain responsif dan modern</li>
+        <li>Validasi form dan navigasi intuitif</li>
+      </ul>
+    </div>
+
+    <div class="nav-buttons">
+      <button onclick="window.location.href='transaksi.html'">Kembali</button>
+      <button onclick="window.location.href='login.html'">Halaman Berikutnya</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  &copy; 2026 Aplikasi Simpan Pinjam
+</footer>
+
+<script>
+function toggleMenu() {
+  const navLinks = document.getElementById('nav-links');
+  navLinks.classList.toggle('show');
+}
+</script>
+</body>
+</html>

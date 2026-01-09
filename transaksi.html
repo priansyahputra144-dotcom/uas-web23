@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaksi - Simpan Pinjam</title>
+
+  <style>
+    /* ===== RESET ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(135deg, #e0f2f1, #a5d6a7);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: linear-gradient(90deg, #4CAF50, #2E7D32);
+      color: white;
+      padding: 1rem;
+      position: relative;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .logo {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      border: 2px solid white;
+      object-fit: cover;
+    }
+
+    .logo-text {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      transition: max-height 0.3s ease;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav ul li a:hover {
+      text-decoration: underline;
+    }
+
+    /* Hamburger Menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      gap: 5px;
+    }
+
+    .hamburger div {
+      width: 25px;
+      height: 3px;
+      background: white;
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px;
+      width: 100%;
+    }
+
+    .content-box {
+      width: 100%;
+      max-width: 800px;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    /* Judul Umum */
+    h2 {
+      text-align: center;
+      color: #2E7D32;
+      margin-bottom: 20px;
+    }
+
+    /* Judul Daftar Transaksi khusus */
+    h2.daftar-transaksi {
+      text-align: center;
+      color: #2E7D32;
+      margin: 30px 0 15px 0;
+      font-size: 22px;
+      border-bottom: 2px solid #4CAF50;
+      padding-bottom: 8px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #2E7D32;
+      color: white;
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    table, th, td {
+      border: 1px solid #ddd;
+    }
+
+    th {
+      background: #4CAF50;
+      color: white;
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: center;
+    }
+
+    /* ===== NAV BUTTONS ===== */
+    .nav-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin: 20px auto 40px;
+      flex-wrap: wrap;
+      max-width: 800px;
+    }
+
+    .nav-buttons button {
+      background: #ccc;
+      color: rgb(4, 4, 4);
+      font-weight: bold;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+      flex: 1;
+      min-width: 120px;
+    }
+
+    .nav-buttons button:hover {
+      background: #2E7D32;
+      color: white;
+    }
+
+    .nav-buttons button.next-page {
+      flex: 2;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: linear-gradient(90deg, #4CAF50, #2E7D32);
+      color: white;
+      text-align: center;
+      padding: 0.75rem;
+      font-size: 0.875rem;
+    }
+
+    footer p {
+      margin: 0;
+      font-weight: 500;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 992px) {
+      .content-box {
+        padding: 20px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        max-height: 0;
+        overflow: hidden;
+      }
+
+      nav ul.show {
+        max-height: 500px;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .logo-text {
+        font-size: 18px;
+      }
+
+      .nav-buttons {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo {
+        width: 35px;
+        height: 35px;
+      }
+
+      .logo-text {
+        font-size: 16px;
+      }
+
+      .content-box {
+        padding: 15px;
+      }
+
+      .nav-buttons button {
+        width: 100%;
+      }
+
+      footer {
+        font-size: 12px;
+        padding: 10px;
+      }
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const form = document.getElementById("formTransaksi");
+      const table = document.getElementById("tabelTransaksi");
+
+      form.addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const nama = document.getElementById("nama");
+        const jumlah = document.getElementById("jumlah");
+        const kategori = document.getElementById("kategori");
+
+        document.querySelectorAll(".error").forEach(el => el.textContent = "");
+
+        let valid = true;
+
+        if (nama.value.trim() === "") {
+          document.getElementById("errorNama").textContent = "Nama transaksi wajib diisi!";
+          valid = false;
+        }
+        if (jumlah.value.trim() === "") {
+          document.getElementById("errorJumlah").textContent = "Jumlah wajib diisi!";
+          valid = false;
+        }
+        if (kategori.value === "") {
+          document.getElementById("errorKategori").textContent = "Kategori wajib dipilih!";
+          valid = false;
+        }
+
+        if (valid) {
+          const newRow = table.insertRow(-1);
+          newRow.insertCell(0).textContent = nama.value;
+          newRow.insertCell(1).textContent = jumlah.value;
+          newRow.insertCell(2).textContent = kategori.value;
+
+          alert("Transaksi berhasil disimpan!");
+          form.reset();
+        }
+      });
+    });
+
+    function toggleMenu() {
+      const navLinks = document.querySelector("nav ul");
+      navLinks.classList.toggle("show");
+    }
+  </script>
+</head>
+
+<body>
+  <header>
+    <div class="logo-container">
+      <img src="gambar1.jpg" alt="Logo Aplikasi" class="logo">
+      <span class="logo-text">Simpan Pinjam</span>
+    </div>
+
+    <div class="hamburger" onclick="toggleMenu()">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="transaksi.html">Transaksi</a></li>
+        <li><a href="profil.html">Profil</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="content-box">
+      <h2>Form Transaksi</h2>
+      <form id="formTransaksi">
+        <label for="nama">Nama Transaksi</label>
+        <input type="text" id="nama">
+        <div id="errorNama" class="error"></div>
+
+        <label for="jumlah">Jumlah</label>
+        <input type="number" id="jumlah">
+        <div id="errorJumlah" class="error"></div>
+
+        <label for="kategori">Kategori</label>
+        <select id="kategori">
+          <option value="">--Pilih--</option>
+          <option value="Simpan">Simpan</option>
+          <option value="Pinjam">Pinjam</option>
+        </select>
+        <div id="errorKategori" class="error"></div>
+
+        <button type="submit">Simpan</button>
+      </form>
+
+      <!-- Judul Daftar Transaksi yang lebih rapi -->
+      <h2 class="daftar-transaksi">Daftar Transaksi</h2>
+
+      <table id="tabelTransaksi">
+        <tr>
+          <th>Nama Transaksi</th>
+          <th>Jumlah</th>
+          <th>Kategori</th>
+        </tr>
+        <tr>
+          <td>Contoh Simpan</td>
+          <td>500000</td>
+          <td>Simpan</td>
+        </tr>
+      </table>
+    </div>
+  </main>
+
+  <!-- Tombol Kembali & Halaman Berikutnya -->
+  <div class="nav-buttons">
+    <button type="button" onclick="window.location.href='index.html'">Kembali</button>
+    <button class="next-page" type="button" onclick="window.location.href='profil.html'">Halaman Berikutnya</button>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Aplikasi Simpan Pinjam</p>
+  </footer>
+</body>
+</html>
